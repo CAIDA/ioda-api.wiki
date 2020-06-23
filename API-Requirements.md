@@ -9,6 +9,7 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
  - `/entities/{entityType}/{entityCode}`
    - NB: add search query param
  - `/datasources/{datasourceId}`
+   - NB: name, units
  - `/outages/alerts/{entityType}/{entityCode}`
    - NB: add scoreOnly param
  - `/outages/events/{entityType}/{entityCode}`
