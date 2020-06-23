@@ -10,10 +10,10 @@ Starting from an interface-centric view of data needed:
 
 #### Alerts
  - Per-entity, datasource/overall scores
-  - time range
-  - entity type (type optional)
-  - limit (optional)
-  - pagination
+   - time range
+   - entity type (type optional)
+   - limit (optional)
+   - pagination
 
 #### Mapping
  - TopoJSON
