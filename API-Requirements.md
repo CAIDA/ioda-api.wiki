@@ -2,7 +2,21 @@ These are some initial notes about API functions that we will need to support th
 
 All of this functionality is provided somehow in the current charthouse API codebases (charthouse-api and charthouse), but I've tried to dumb it down as much as possible since the current charthouse API was designed for doing very flexible, powerful time series queries which we just don't need for IODA.
 
-While we're still in the process of porting data over to Grafana+InfluxDB, we will probably want to have the high-level IODA time series APIs simply making calls to the old time series API that then makes calls to Graphite. This moves the complexity of querying from the user (the UI) to the backend and allows us to switch out (perhaps even incrementally)
+While we're still in the process of porting data over to Grafana+InfluxDB, we will probably want to have the high-level IODA time series APIs simply making calls to the old time series API that then makes calls to Graphite. This moves the complexity of querying from the user (the UI) to the backend and allows us to switch out (perhaps even incrementally).
+
+## Endpoints [WIP]
+
+ - `/outages/alerts/{entityType}/{entityCode}`
+   - NB: add scoreOnly param
+ - `/outages/events/{entityType}/{entityCode}`
+ - `/topo/{entityType}`
+ - `/entities/search`
+ - `/entities/{entityType}/{entityCode}` 
+ - `/sym/{short-tag}`
+ - `/datasources/{datasourceId}`
+ - `/signals/{entityType}/{entityCode}`
+
+## Working Notes
 
 Starting from an interface-centric view of data needed:
 
