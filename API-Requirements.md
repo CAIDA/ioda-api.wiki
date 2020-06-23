@@ -6,15 +6,15 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
 
 ## Endpoints [WIP]
 
+ - `/entities/{entityType}/{entityCode}`
+   - NB: add search query param
+ - `/datasources/{datasourceId}`
  - `/outages/alerts/{entityType}/{entityCode}`
    - NB: add scoreOnly param
  - `/outages/events/{entityType}/{entityCode}`
- - `/topo/{entityType}`
- - `/entities/search`
- - `/entities/{entityType}/{entityCode}` 
- - `/sym/{short-tag}`
- - `/datasources/{datasourceId}`
  - `/signals/{entityType}/{entityCode}`
+ - `/topo/{entityType}`
+ - `/sym/{short-tag}`
 
 ## Working Notes
 
