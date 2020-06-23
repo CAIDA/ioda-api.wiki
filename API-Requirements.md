@@ -34,11 +34,26 @@ Starting from an interface-centric view of data needed:
 
 #### Metadata
  - Entity Search [As above]
- - Entity Pivot/Lookup
-   - pivot to/lookup entity type
-   - pivot from entity type/code ("relatedTo")
+ - Entity Lookup (name and other metadata)
+   - entity type/code
+ - Entity Pivot (used to find e.g., ASNs operating in a given country)
+   - pivot-to entity type
+   - pivot-from entity type/code ("relatedTo")
+ - Data Source List (simple table to list datasource ID and friendly names)
 
-### TODO
- - Raw Signals (Time Series)
+### Time Series
+ - Raw Signals
+   - time range
+   - entity type/code
+   - data source (optional)
+
+### Alerts
  - Alerts
+   - time range
+   - entity type/code
+   - data source (optional)
  - Events
+   - time range
+   - entity type/code
+   - data source (optional)
+   - format (codf or ioda)
