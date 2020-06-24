@@ -26,7 +26,27 @@ _Parameters:_
  - `search` [optional]
 
 _Response:_
- - TODO: name, "size", ???.
+```
+{
+  "type": "entities",
+  "error": null,
+  "queryParameters": {
+    "entityType": "country",
+    "entityCode": "US",
+    "search": null
+  },
+  "data": [
+    {
+      "type": "country",
+      "code": "US",
+      "name": "United States",
+      "attrs": { }
+    }
+  ]
+}
+```
+
+_Current API:_ https://ioda.caida.org/metadata/lookup/country/US
 
 ## Data Sources
  - `/datasources/{datasource}`
