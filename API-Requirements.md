@@ -112,32 +112,65 @@ _Response:_
 ```
 
 ## Outages (Alerts & Events)
- - `/outages/alerts/{entityType}/{entityCode}`
-   - _Parameters:_
-     - `from` [required]
-     - `until` [required]
-     - `entityType` [optional]
-     - `entityCode` [optional]
-     - `datasource` [optional]
-     - `scoreOnly` [optional]
-     - `limit` [optional]
-     - `page` [optional]
-   - _Response:_
-     - XXX
-     - page, pages
- - `/outages/events/{entityType}/{entityCode}`
-   - _Parameters:_
-     - `from` [required]
-     - `until` [required]
-     - `entityType` [optional]
-     - `entityCode` [optional]
-     - `datasource` [optional]
-     - `format` [optional]
-     - `limit` [optional]
-     - `page` [optional]
-   - _Response:_
-     - XXX
-     - page, pages
+
+There's a lot of redundancy between the "alerts" and "events" endpoints, but at this stage I think it still makes sense to keep them separate since they return substantially different data.
+
+#### `/outages/alerts/{entityType}/{entityCode}`
+
+_Method:_ GET
+
+_Parameters:_
+ - `from` [required]
+ - `until` [required]
+ - `entityType` [optional]
+ - `entityCode` [optional]
+ - `datasource` [optional]
+ - `limit` [optional]
+ - `page` [optional]
+
+_Response:_
+```
+[
+      {
+        "datasource": "ping-slash24",
+        "entityType": "country",
+        "entityCode": "MV",
+        "time": 1572825600,
+        "level": "warning",
+        "condition": "> 10 AND < historical * 0.8",
+        "value": 107,
+        "historyValue": 151
+      },
+      {
+        "datasource": "bgp",
+        "entityType": "country",
+        "entityCode": "LV",
+        "time": 1572827100,
+        "level": "normal",
+        "condition": null,
+        "value": 7568,
+        "historyValue": 7579
+      },
+ ...
+]
+```
+
+_Current API:_ https://ioda.caida.org/ioda/data/alerts?from=1572824100&meta=country&until=1572921480
+
+#### `/outages/events/{entityType}/{entityCode}`
+_Parameters:_
+ - `from` [required]
+ - `until` [required]
+ - `entityType` [optional]
+ - `entityCode` [optional]
+ - `datasource` [optional]
+ - `scoreOnly` [optional]
+ - `format` [optional]
+ - `limit` [optional]
+ - `page` [optional]
+
+_Response:_
+TODO
 
 ## Raw Signals
 
