@@ -48,6 +48,10 @@ _Method:_ GET
 _Parameters:_
  - `entityType` [required]
  - `entityCode` [optional]
+ - `relatedTo` [optional]
+   - in the `entityType[/entityCode]` format
+   - limits results to entities that are related to the given entity (type)
+   - e.g., `/entities/country?relatedTo=asn/1909` gives all countries that ASN 1909 operates in.
  - `search` [optional]
 
 _Response Data:_
@@ -58,21 +62,21 @@ _Response Data:_
     "type": "country",
     "code": "US",
     "name": "United States",
-    "attrs": { }
+    "attrs": { 
+      // empty for now. maybe population etc. one day
+    }
   }
 ]
 ```
 
-`/entities/asn/1909`:
+`/entities/country?relatedTo=asn/1909`:
 ```
 [
   {
-    "type": "asn",
-    "code": "1909",
-    "name": "San Diego Supercomputer Center",
-    "attrs": {
-      "ipCount": 256
-    }
+    "type": "country",
+    "code": "US",
+    "name": "United States",
+    "attrs": { }
   }
 ]
 ```
@@ -252,17 +256,52 @@ _Current API:_
 
 ## Raw Signals
 
- - `/signals/{entityType}/{entityCode}`
-   - _Parameters:_
-     - `entityType` [required]
-     - `entityCode` [required]
-     - `from` [required]
-     - `until` [required]
-     - `datasource` [optional]
-     - `maxPoints` ????
-   - _Response:_
-     - XXX
-     - page, pages
+#### `/signals/{entityType}/{entityCode}`
+
+_Parameters:_
+ - `entityType` [required]
+ - `entityCode` [required]
+ - `from` [required]
+ - `until` [required]
+ - `datasource` [optional]
+ - `maxPoints`
+   - this is not needed now, but when tranisitioning to grafana might be needed
+
+_Response:_
+`/signals/country/GP?from=x&until=y`
+```
+[
+  {
+    "entityType": "country",
+    "entityCode": "GP",
+    "datasource": "bgp",
+    "from": 1593019740,
+    "until": 1593023400,
+    "nativeStep": 60,
+    "step": 60,
+    "values": [
+      4.83,
+      4.83,
+      4.83,
+      ...
+  },
+  {
+    "entityType": "country",
+    "entityCode": "GP",
+    "datasource": "ping-slash24",
+    "from": 1593019740,
+    "until": 1593023400,
+    "nativeStep": 60,
+    "step": 60,
+    "values": [
+      4.83,
+      4.83,
+      4.83,
+      ...
+  },
+  ... // other datasources
+]
+```
 
 ## Misc
 
