@@ -80,11 +80,36 @@ _Response Data:_
 _Current API:_ https://ioda.caida.org/metadata/lookup/country/US
 
 ## Data Sources
- - `/datasources/{datasource}`
-   - _Parameters:_
-     - `datasource` [optional]
-   - _Response:_
-     - TODO: name, units, ???
+
+#### `/datasources/{datasource}`
+
+_Method:_ GET
+
+_Parameters:_
+ - `datasource` [optional]
+
+_Response:_
+
+`/datasources`:
+```
+[
+  {
+    "datasource": "ucsd-nt",
+    "name": "UCSD Network Telescope",
+    "units": "Unique Source IPs"
+  },
+  {
+    "datasource": "bgp",
+    "name": "BGP",
+    "units": "Visible /24s"
+  },
+  {
+    "datasource": "ping-slash24",
+    "name": "Active Probing",
+    "units": "Up /24s"
+  }
+]
+```
 
 ## Outages (Alerts & Events)
  - `/outages/alerts/{entityType}/{entityCode}`
