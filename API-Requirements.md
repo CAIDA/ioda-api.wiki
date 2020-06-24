@@ -166,11 +166,16 @@ _Parameters:_
  - `datasource` [optional]
  - `scoreOnly` [optional]
  - `format` [optional]
+   - `codf` or `ioda` (default: `codf`)
  - `limit` [optional]
  - `page` [optional]
 
 _Response:_
 TODO
+
+_Current API:_ 
+ - Score only: https://ioda.caida.org/ioda/data/alerts/metadata/country?from=1592934925&until=1593021325&statsOnly=true&limit=30&orderByAttr=score
+ - CODF: https://ioda.caida.org/ioda/data/events?from=1572824100&meta=country&until=1572921480
 
 ## Raw Signals
 
