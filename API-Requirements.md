@@ -18,6 +18,8 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
 
 #### `/entities/{entityType}/{entityCode}`
 
+_Method:_ GET
+
 _Parameters:_
  - `entityType` [required]
  - `entityCode` [optional]
