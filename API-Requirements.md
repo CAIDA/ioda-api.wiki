@@ -14,6 +14,21 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
  - `/topo/{entityType}`
  - `/sym/{shortTag}`
 
+## Response Format
+
+All responses should have a similar structure:
+```
+{
+  "type": // endpoint type, e.g., "entities"
+  "error": null,
+  "queryParameters": {
+    // all possible parameters
+    // with default value if unset
+  },
+  "data": // actual response for the query
+}
+```
+
 ## Entities
 
 #### `/entities/{entityType}/{entityCode}`
