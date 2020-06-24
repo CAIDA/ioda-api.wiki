@@ -50,25 +50,31 @@ _Parameters:_
  - `entityCode` [optional]
  - `search` [optional]
 
-_Response:_
+_Response Data:_
+`/entities/country/US`:
 ```
-{
-  "type": "entities",
-  "error": null,
-  "queryParameters": {
-    "entityType": "country",
-    "entityCode": "US",
-    "search": null
-  },
-  "data": [
-    {
-      "type": "country",
-      "code": "US",
-      "name": "United States",
-      "attrs": { }
+[
+  {
+    "type": "country",
+    "code": "US",
+    "name": "United States",
+    "attrs": { }
+  }
+]
+```
+
+`/entities/asn/1909`:
+```
+[
+  {
+    "type": "asn",
+    "code": "1909",
+    "name": "San Diego Supercomputer Center",
+    "attrs": {
+      "ipCount": 256
     }
-  ]
-}
+  }
+]
 ```
 
 _Current API:_ https://ioda.caida.org/metadata/lookup/country/US
