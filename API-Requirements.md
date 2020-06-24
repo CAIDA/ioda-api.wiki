@@ -6,7 +6,7 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
 
 ## All Endpoints
 
- - `/entities/{entityType}/{entityCode}
+ - `/entities/{entityType}/{entityCode}`
  - `/datasources/{datasource}`
  - `/outages/alerts/{entityType}/{entityCode}`
  - `/outages/events/{entityType}/{entityCode}`
