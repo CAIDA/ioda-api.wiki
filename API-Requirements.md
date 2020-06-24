@@ -317,7 +317,7 @@ _Response:_
    - _Response:_
      - shortTag, longUrl
 
-## Working Notes
+## Initial Notes (ignore)
 
 Starting from an interface-centric view of data needed:
 
