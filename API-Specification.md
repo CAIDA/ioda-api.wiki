@@ -368,7 +368,7 @@ GET `/sym/xyz`
 }
 ```
 
-POST `/sym` body: {"shortTag": "my-special-tag", "longUrl": "https://ioda.caida.org/foo/bar"}
+POST `/sym` body: `{"shortTag": "my-special-tag", "longUrl": "https://ioda.caida.org/foo/bar"}`
 ```
 {
   "shortTag": "my-special-tag",
