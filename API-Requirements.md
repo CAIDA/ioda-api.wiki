@@ -20,12 +20,22 @@ All responses should have a similar structure:
 ```
 {
   "type": // endpoint type, e.g., "entities"
-  "error": null,
+  "error": null, // set to an error string (along with setting appropriate HTTP error response code)
+  "pagination": null, // see next example
   "queryParameters": {
     // all possible parameters
     // with default value if unset
   },
   "data": // actual response for the query
+}
+```
+
+In the case that the response is paginated,
+```
+{
+  "page": 0,
+  "size": 100,
+  "totalPages": 10
 }
 ```
 
