@@ -54,7 +54,8 @@ _Parameters:_
    - e.g., `/entities/country?relatedTo=asn/1909` gives all countries that ASN 1909 operates in.
  - `search` [optional]
 
-_Response Data:_
+_Response:_
+
 `/entities/country/US`:
 ```
 [
@@ -90,6 +91,7 @@ _Current API:_ https://ioda.caida.org/metadata/lookup/country/US
 _Method:_ GET
 
 _Parameters:_
+
  - `datasource` [optional]
 
 _Response:_
@@ -124,6 +126,7 @@ There's a lot of redundancy between the "alerts" and "events" endpoints, but at 
 _Method:_ GET
 
 _Parameters:_
+
  - `from` [required]
  - `until` [required]
  - `entityType` [optional]
@@ -133,6 +136,7 @@ _Parameters:_
  - `page` [optional]
 
 _Response:_
+
 ```
 [
   {
@@ -162,7 +166,11 @@ _Response:_
 _Current API:_ https://ioda.caida.org/ioda/data/alerts?from=1572824100&meta=country&until=1572921480
 
 #### `/outages/events/{entityType}/{entityCode}`
+
+_Method:_ GET
+
 _Parameters:_
+
  - `from` [required]
  - `until` [required]
  - `entityType` [optional]
@@ -251,6 +259,7 @@ _Response:_
 ```
 
 _Current API:_ 
+
  - Score only: https://ioda.caida.org/ioda/data/alerts/metadata/country?from=1592934925&until=1593021325&statsOnly=true&limit=30&orderByAttr=score
  - CODF: https://ioda.caida.org/ioda/data/events?from=1572824100&meta=country&until=1572921480
 
@@ -258,7 +267,10 @@ _Current API:_
 
 #### `/signals/{entityType}/{entityCode}`
 
+_Method:_ GET
+
 _Parameters:_
+
  - `entityType` [required]
  - `entityCode` [required]
  - `from` [required]
@@ -268,6 +280,7 @@ _Parameters:_
    - this is not needed now, but when tranisitioning to grafana might be needed
 
 _Response:_
+
 `/signals/country/GP?from=x&until=y`
 ```
 [
@@ -305,17 +318,66 @@ _Response:_
 
 ## Misc
 
- - `/topo/{entityType}`
-   - _Parameters:_
-     - `entityType` [required]
-   - _Response:_
-     - TopoJSON object, ID field? (XXX)
- - `/sym/{shortTag}`
-   - _Parameters:_
-     - `shortTag` [GET:required, POST:optional]
-     - `longUrl` [POST:required]
-   - _Response:_
-     - shortTag, longUrl
+#### `/topo/{entityType}`
+
+_Method:_ GET
+
+_Parameters:_
+
+  - `entityType` [required]
+
+_Response:_
+
+`/topo/country`
+```
+{
+  "entityType": country,
+  "idField": "usercode", // specific to the entityType/topojson, see below
+  "topology": // raw topojson object as retrieved from file
+}
+```
+
+EntityType -> ID Field mapping:
+
+ - continent: `usercode`
+ - country: `usercode`
+ - region: `id`
+ - county: `id` // currently unused in ioda
+
+_Current API:_ https://ioda.caida.org/topo/json?db=natural-earth&table=ne_10m_admin_0.countries.v3.1.0
+
+#### `/sym/{shortTag}`
+
+_Method:_ GET/POST
+
+_Parameters:_
+ - `shortTag` [GET:required, POST:optional]
+ - `noStats` [GET:optional, POST:invalid]
+ - `longUrl` [POST:required]
+
+_Response:_
+
+GET `/sym/xyz`
+```
+{
+  "shortTag": "xyz",
+  "longUrl": "https://ioda.caida.org/foo/bar",
+  "useCount": 12,
+  "dateCreated": XXX,
+  "dateLastUsed": YYY
+}
+```
+
+POST `/sym` body: {"shortTag": "my-special-tag", "longUrl": "https://ioda.caida.org/foo/bar"}
+```
+{
+  "shortTag": "my-special-tag",
+  "longUrl": "https://ioda.caida.org/foo/bar",
+  "useCount": 0,
+  "dateCreated": XXX,
+  "dateLastUsed": null
+}
+```
 
 ## Initial Notes (ignore)
 
