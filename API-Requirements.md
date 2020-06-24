@@ -15,13 +15,16 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
  - `/sym/{shortTag}`
 
 ## Entities
- - `/entities/{entityType}/{entityCode}`
-   - _Parameters:_
-     - `entityType` [required]
-     - `entityCode` [optional]
-     - `search` [optional]
-   - _Response:_
-     - TODO: name, "size", ???.
+
+#### `/entities/{entityType}/{entityCode}`
+
+_Parameters:_
+ - `entityType` [required]
+ - `entityCode` [optional]
+ - `search` [optional]
+
+_Response:_
+ - TODO: name, "size", ???.
 
 ## Data Sources
  - `/datasources/{datasource}`
