@@ -4,8 +4,17 @@ All of this functionality is provided somehow in the current charthouse API code
 
 While we're still in the process of porting data over to Grafana+InfluxDB, we will probably want to have the high-level IODA time series APIs simply making calls to the old time series API that then makes calls to Graphite. This moves the complexity of querying from the user (the UI) to the backend and allows us to switch out (perhaps even incrementally).
 
-## Endpoints [WIP]
+## All Endpoints
 
+ - `/entities/{entityType}/{entityCode}
+ - `/datasources/{datasource}`
+ - `/outages/alerts/{entityType}/{entityCode}`
+ - `/outages/events/{entityType}/{entityCode}`
+ - `/signals/{entityType}/{entityCode}`
+ - `/topo/{entityType}`
+ - `/sym/{shortTag}`
+
+## Entities
  - `/entities/{entityType}/{entityCode}`
    - _Parameters:_
      - `entityType` [required]
@@ -13,11 +22,15 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
      - `search` [optional]
    - _Response:_
      - TODO: name, "size", ???.
+
+## Data Sources
  - `/datasources/{datasource}`
    - _Parameters:_
      - `datasource` [optional]
    - _Response:_
      - TODO: name, units, ???
+
+## Outages (Alerts & Events)
  - `/outages/alerts/{entityType}/{entityCode}`
    - _Parameters:_
      - `from` [required]
@@ -44,6 +57,9 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
    - _Response:_
      - XXX
      - page, pages
+
+## Raw Signals
+
  - `/signals/{entityType}/{entityCode}`
    - _Parameters:_
      - `entityType` [required]
@@ -55,6 +71,9 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
    - _Response:_
      - XXX
      - page, pages
+
+## Misc
+
  - `/topo/{entityType}`
    - _Parameters:_
      - `entityType` [required]
