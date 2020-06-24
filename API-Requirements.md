@@ -131,26 +131,26 @@ _Parameters:_
 _Response:_
 ```
 [
-      {
-        "datasource": "ping-slash24",
-        "entityType": "country",
-        "entityCode": "MV",
-        "time": 1572825600,
-        "level": "warning",
-        "condition": "> 10 AND < historical * 0.8",
-        "value": 107,
-        "historyValue": 151
-      },
-      {
-        "datasource": "bgp",
-        "entityType": "country",
-        "entityCode": "LV",
-        "time": 1572827100,
-        "level": "normal",
-        "condition": null,
-        "value": 7568,
-        "historyValue": 7579
-      },
+  {
+    "datasource": "ping-slash24",
+    "entityType": "country",
+    "entityCode": "MV",
+    "time": 1572825600,
+    "level": "warning",
+    "condition": "> 10 AND < historical * 0.8",
+    "value": 107,
+    "historyValue": 151
+  },
+  {
+    "datasource": "bgp",
+    "entityType": "country",
+    "entityCode": "LV",
+    "time": 1572827100,
+    "level": "normal",
+    "condition": null,
+    "value": 7568,
+    "historyValue": 7579
+  },
  ...
 ]
 ```
