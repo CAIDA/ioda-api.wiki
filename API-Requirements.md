@@ -164,14 +164,55 @@ _Parameters:_
  - `entityType` [optional]
  - `entityCode` [optional]
  - `datasource` [optional]
- - `scoreOnly` [optional]
+ - `summarize` [optional]
+   - sum scores for events with the same (entity,datasource)
+   - cannot be used with `format=codf`
+   - probably need a better param name than "summarize"
  - `format` [optional]
    - `codf` or `ioda` (default: `codf`)
  - `limit` [optional]
  - `page` [optional]
 
 _Response:_
+
+`/outages/events?from=X&until=Y&format=codf`
+```
+[
+  {
+    "location": "country/MV",
+    "start": 1572825600,
+    "duration": 12600,
+    "uncertainty": null,
+    "status": 0,
+    "fraction": null,
+    "score": 6119.2052980132,
+    "location_name": "Maldives",
+    "overlaps_window": false
+  },
+  {
+    "location": "country/SO",
+    "start": 1572829200,
+    "duration": 3000,
+    "uncertainty": null,
+    "status": 0,
+    "fraction": null,
+    "score": 263.15789473684,
+    "location_name": "Somalia",
+    "overlaps_window": false
+  },
+ ...
+]
+```
+
+`/outages/events?from=X&until=Y&format=ioda`
+```
 TODO
+```
+
+`/outages/events?from=X&until=Y&format=ioda&summarize`
+```
+TODO
+```
 
 _Current API:_ 
  - Score only: https://ioda.caida.org/ioda/data/alerts/metadata/country?from=1592934925&until=1593021325&statsOnly=true&limit=30&orderByAttr=score
