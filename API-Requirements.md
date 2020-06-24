@@ -7,15 +7,65 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
 ## Endpoints [WIP]
 
  - `/entities/{entityType}/{entityCode}`
-   - NB: add search query param
- - `/datasources/{datasourceId}`
-   - NB: name, units
+   - _Parameters:_
+     - `entityType` [required]
+     - `entityCode` [optional]
+     - `search` [optional]
+   - _Response:_
+     - TODO: name, "size", ???.
+ - `/datasources/{datasource}`
+   - _Parameters:_
+     - `datasource` [optional]
+   - _Response:_
+     - TODO: name, units, ???
  - `/outages/alerts/{entityType}/{entityCode}`
-   - NB: add scoreOnly param
+   - _Parameters:_
+     - `from` [required]
+     - `until` [required]
+     - `entityType` [optional]
+     - `entityCode` [optional]
+     - `datasource` [optional]
+     - `scoreOnly` [optional]
+     - `limit` [optional]
+     - `page` [optional]
+   - _Response:_
+     - XXX
+     - page, pages
  - `/outages/events/{entityType}/{entityCode}`
+   - _Parameters:_
+     - `from` [required]
+     - `until` [required]
+     - `entityType` [optional]
+     - `entityCode` [optional]
+     - `datasource` [optional]
+     - `format` [optional]
+     - `limit` [optional]
+     - `page` [optional]
+   - _Response:_
+     - XXX
+     - page, pages
  - `/signals/{entityType}/{entityCode}`
+   - _Parameters:_
+     - `entityType` [required]
+     - `entityCode` [required]
+     - `from` [required]
+     - `until` [required]
+     - `datasource` [optional]
+     - `maxPoints` ????
+   - _Response:_
+     - XXX
+     - page, pages
  - `/topo/{entityType}`
- - `/sym/{short-tag}`
+   - _Parameters:_
+     - `entityType` [required]
+   - _Response:_
+     - TopoJSON object, ID field? (XXX)
+ - `/sym/{shortTag}`
+   - _Parameters:_
+     - `shortTag` [GET:required, POST:optional]
+     - `longUrl` [POST:required]
+   - _Response:_
+     - shortTag, longUrl
 
 ## Working Notes
 
