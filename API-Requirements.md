@@ -206,12 +206,44 @@ _Response:_
 
 `/outages/events?from=X&until=Y&format=ioda`
 ```
-TODO
+[
+  {
+    "datasource": "ping-slash24"
+    "entityType": "country",
+    "entityCode": "MV",
+    "from": 1572825600,
+    "until": 1572838200,
+    "score": 6119.2052980132
+  },
+  {
+    "datasource": "bgp",
+    "entityType": "country",
+    "entityCode": "SO",
+    "from": 1572829200,
+    "until": 1572832200,
+    "score": 263.15789473684
+  },
+ ...
+]
 ```
 
 `/outages/events?from=X&until=Y&format=ioda&summarize`
 ```
-TODO
+[
+  {
+    "datasource": "ping-slash24"
+    "entityType": "country",
+    "entityCode": "MV",
+    "score": 6119.2052980132
+  },
+  {
+    "datasource": "bgp",
+    "entityType": "country",
+    "entityCode": "SO",
+    "score": 263.15789473684
+  },
+ ...
+]
 ```
 
 _Current API:_ 
