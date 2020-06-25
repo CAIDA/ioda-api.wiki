@@ -180,6 +180,8 @@ _Parameters:_
    - sum scores for events with the same (entity,datasource)
    - cannot be used with `format=codf`
    - probably need a better param name than "summarize"
+ - `includeAlerts` [optional]
+   - embed the (squashed) alerts into each event
  - `format` [optional]
    - `codf` or `ioda` (default: `codf`)
  - `limit` [optional]
