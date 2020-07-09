@@ -117,7 +117,7 @@ _Response:_
 ]
 ```
 
-## Outages (Alerts & Events)
+## Outages (Alerts, Events, Summary)
 
 There's a lot of redundancy between the "alerts" and "events" endpoints, but at this stage I think it still makes sense to keep them separate since they return substantially different data.
 
@@ -188,10 +188,6 @@ _Parameters:_
  - `entityType` [optional]
  - `entityCode` [optional]
  - `datasource` [optional]
- - `summarize` [optional]
-   - sum scores for events with the same (entity,datasource)
-   - cannot be used with `format=codf`
-   - probably need a better param name than "summarize"
  - `includeAlerts` [optional]
    - embed the (squashed) alerts into each event
  - `format` [optional]
@@ -253,7 +249,20 @@ _Response:_
 ]
 ```
 
-`/outages/events?from=X&until=Y&format=ioda&summarize`
+#### `/outages/summary/{entityType}/{entityCode}`
+
+_Method:_ GET
+
+_Parameters:_
+
+ - `from` [required]
+ - `until` [required]
+ - `entityType` [optional]
+ - `entityCode` [optional]
+ - `limit` [optional]
+ - `page` [optional]
+
+`/outages/summary?from=X&until=Y`
 ```
 [
   {
