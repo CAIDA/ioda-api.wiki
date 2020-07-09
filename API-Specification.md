@@ -10,6 +10,7 @@ While we're still in the process of porting data over to Grafana+InfluxDB, we wi
  - `/datasources/{datasource}`
  - `/outages/alerts/{entityType}/{entityCode}`
  - `/outages/events/{entityType}/{entityCode}`
+ - `/outages/summary/{entityType}/{entityCode}`
  - `/signals/{entityType}/{entityCode}`
  - `/topo/{entityType}`
  - `/sym/{shortTag}`
