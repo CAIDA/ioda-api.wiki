@@ -257,16 +257,23 @@ _Response:_
 ```
 [
   {
-    "datasource": "ping-slash24"
     "entityType": "country",
     "entityCode": "MV",
-    "score": 6119.2052980132
+    "scores": {
+      "overall": 6119.2052980132,
+      "ping-slash24": xxx,
+      "bgp": yyy
+    }
   },
   {
     "datasource": "bgp",
     "entityType": "country",
     "entityCode": "SO",
-    "score": 263.15789473684
+    "scores": {
+      "overall": 263.15789473684,
+      "ping-slash24": xxx,
+      "bgp": yyy
+    }
   },
  ...
 ]
