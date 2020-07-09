@@ -266,7 +266,6 @@ _Response:_
     }
   },
   {
-    "datasource": "bgp",
     "entityType": "country",
     "entityCode": "SO",
     "scores": {
