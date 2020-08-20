@@ -202,6 +202,7 @@ _Response:_
 ```
 [
   {
+    "datasource": "ping-slash24",
     "location": "country/MV",
     "start": 1572825600,
     "duration": 12600,
@@ -213,6 +214,7 @@ _Response:_
     "overlaps_window": false
   },
   {
+    "datasource": "bgp",
     "location": "country/SO",
     "start": 1572829200,
     "duration": 3000,
@@ -231,7 +233,7 @@ _Response:_
 ```
 [
   {
-    "datasource": "ping-slash24"
+    "datasource": "ping-slash24",
     "entityType": "country",
     "entityCode": "MV",
     "from": 1572825600,
