@@ -135,6 +135,8 @@ _Parameters:_
  - `datasource` [optional]
  - `limit` [optional]
  - `page` [optional]
+ - `relatedTo` [optional]
+   - entity `TYPE/CODE`, e.g. `relatedTo=country/US`
 
 _Response:_
 
@@ -195,6 +197,11 @@ _Parameters:_
    - `codf` or `ioda` (default: `codf`)
  - `limit` [optional]
  - `page` [optional]
+ - `relatedTo` [optional]
+   - entity `TYPE/CODE`, e.g. `relatedTo=country/US`
+ - `orderBy` [optional]
+   - `ATTR/[asc|desc]`, e.g. `orderBy=name/desc`
+   - `ATTR` can be one of the following: `time`, `name`, `score`
 
 _Response:_
 
@@ -264,6 +271,11 @@ _Parameters:_
  - `entityCode` [optional]
  - `limit` [optional]
  - `page` [optional]
+ - `relatedTo` [optional]
+   - entity `TYPE/CODE`, e.g. `relatedTo=country/US`
+ - `orderBy` [optional]
+   - `ATTR/[asc|desc]`, e.g. `orderBy=name/desc`
+   - `ATTR` can be one of the following: `time`, `name`, `score`
 
 `/outages/summary?from=X&until=Y`
 ```
