@@ -1,6 +1,6 @@
 These are some initial notes about API functions that we need to support the new UI.
 
-Most of these functionalities are provided somehow in the current Charthouse API codebases (charthouse-api and charthouse), but we've tried to "dumb them down" as much as possible since the current Charthouse API was designed for doing very flexible, powerful time series queries which we just don't need for IODA.
+Most of these functionalities are provided somehow in the v1 API codebases (charthouse-api and charthouse), but we've tried to "dumb them down" as much as possible since the v1 API was designed for doing very flexible, powerful time series queries which we just don't need for IODA.
 
 While we're in the process of porting data over to Grafana+InfluxDB, we probably want to have the high-level IODA time series APIs simply make calls to the old time series API that then makes calls to Graphite. This moves the complexity of querying from the user (the UI) to the backend and allows us to switch out (perhaps even incrementally).
 
@@ -83,7 +83,7 @@ _Response:_
 ]
 ```
 
-_Current API:_ https://ioda.caida.org/metadata/lookup/country/US
+_v1 API:_ https://ioda.caida.org/metadata/lookup/country/US
 
 ## Data Sources
 
@@ -178,7 +178,7 @@ _Response:_
 ]
 ```
 
-_Current API:_ https://ioda.caida.org/ioda/data/alerts?from=1572824100&meta=country&until=1572921480
+_v1 API:_ https://ioda.caida.org/ioda/data/alerts?from=1572824100&meta=country&until=1572921480
 
 #### `/outages/events/{entityType}/{entityCode}`
 
@@ -302,7 +302,7 @@ _Parameters:_
 ]
 ```
 
-_Current API:_ 
+_v1 API:_ 
 
  - Score only: https://ioda.caida.org/ioda/data/alerts/metadata/country?from=1592934925&until=1593021325&statsOnly=true&limit=30&orderByAttr=score
  - CODF: https://ioda.caida.org/ioda/data/events?from=1572824100&meta=country&until=1572921480
@@ -386,9 +386,9 @@ EntityType -> ID Field mapping:
  - continent: `usercode`
  - country: `usercode`
  - region: `id`
- - county: `id` // currently unused in ioda
+ - county: `id` // v1 unused in ioda
 
-_Current API:_ https://ioda.caida.org/topo/json?db=natural-earth&table=ne_10m_admin_0.countries.v3.1.0
+_v1 API:_ https://ioda.caida.org/topo/json?db=natural-earth&table=ne_10m_admin_0.countries.v3.1.0
 
 #### `/sym/{shortTag}`
 
@@ -446,7 +446,7 @@ Starting from an interface-centric view of data needed:
    - entity name (fuzzy)
 
 #### Short URL (available on every page)
- - Identical to current charthouse-api implementation
+ - Identical to v1 api implementation
 
 ### Entity Inspect Dashboard
 
