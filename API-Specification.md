@@ -1,9 +1,3 @@
-These are some initial notes about API functions that we need to support the new UI.
-
-Most of these functionalities are provided somehow in the v1 API codebases (charthouse-api and charthouse), but we've tried to "dumb them down" as much as possible since the v1 API was designed for doing very flexible, powerful time series queries which we just don't need for IODA.
-
-While we're in the process of porting data over to Grafana+InfluxDB, we probably want to have the high-level IODA time series APIs simply make calls to the old time series API that then makes calls to Graphite. This moves the complexity of querying from the user (the UI) to the backend and allows us to switch out (perhaps even incrementally).
-
 ## All Endpoints
 
  - `/entities/{entityType}/{entityCode}`
