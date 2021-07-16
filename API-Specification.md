@@ -1,3 +1,6 @@
+## Swagger (interactive) documentation
+https://api.ioda.caida.org/dev/docs
+
 ## All Endpoints
 
  - `/entities/{entityType}/{entityCode}`
